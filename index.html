@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08131c">
+<meta name="description" content="Megan — a private, offline-first personal AI command center.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>Megan · Personal AI</title>
+</head>
+<body>
+<div class="app-noise" aria-hidden="true"></div>
+<main class="app-shell">
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true"><span>M</span></div>
+      <div><p class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</p><h1>Megan</h1><p class="tagline">A calm, capable co-pilot for your day.</p></div>
+    </div>
+    <div class="top-actions">
+      <div class="system-state"><span class="state-dot"></span><span id="network-label">Local mode</span><small id="clock"></small></div>
+      <button id="install" class="quiet-button" hidden>Install app</button>
+      <button id="new-chat" class="quiet-button" type="button">New chat</button>
+      <button id="history-open" class="quiet-button" type="button" aria-haspopup="dialog">History</button>
+      <button id="features-open" class="quiet-button" type="button" aria-haspopup="dialog">Features</button>
+      <button id="theme" class="quiet-button" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Megan status and controls">
+      <section class="hero-card">
+        <div class="reactor"><i class="ring"></i><i class="ring two"></i><i class="ring three"></i><div id="face"></div></div>
+        <div class="status-line"><span class="pulse"></span><span id="status" role="status">Systems online.</span></div>
+        <div class="capability-row"><span>PRIVATE BY DEFAULT</span><span>READY</span></div>
+      </section>
+      <section class="stats-card">
+        <div><strong id="memory-count">0</strong><span>memories</span></div><div><strong id="task-count">0</strong><span>open tasks</span></div><div><strong id="reminder-count">0</strong><span>reminders</span></div>
+      </section>
+      <section class="panel compact-panel">
+        <div class="panel-heading"><h2>Workspace</h2><span class="mini-label">LOCAL</span></div>
+        <p class="muted">Your conversations and settings stay on this device unless you choose an AI provider.</p>
+        <div class="button-grid"><button id="export-data" type="button">Export data</button><button id="import-data" type="button">Import data</button><input id="import-file" type="file" accept="application/json" hidden></div>
+      </section>
+      <div class="menu-openers">
+        <button type="button" data-menu="voice" aria-controls="top-menu" aria-expanded="false">Voice studio ▾</button>
+        <button type="button" data-menu="ai" aria-controls="top-menu" aria-expanded="false">AI connection ▾</button>
+      </div>
+    </aside>
+
+    <section class="console" aria-label="Conversation console">
+      <div class="console-heading"><div><p class="eyebrow">COMMAND CONSOLE</p><h2>What can I take care of?</h2></div><span class="connection-chip"><span class="state-dot"></span><span id="provider-state">Offline-ready</span></span></div>
+      <div class="quick-actions" id="quick"><button>Daily briefing</button><button>Show my tasks</button><button>Show my notes</button><button>What can you do</button></div>
+      <div id="log" aria-live="polite" aria-label="Conversation"></div>
+      <div class="composer">
+        <div class="input-wrap"><span class="input-symbol">⌁</span><input id="text" autocomplete="off" placeholder="Ask Megan anything… / कुछ भी पूछिए…"><kbd>Enter</kbd></div><button id="send" class="send-button" type="button">Send <span>↗</span></button>
+      </div>
+      <div class="console-tools"><button id="mic" class="primary" type="button" aria-pressed="false">Talk</button><button id="stop" type="button">Stop</button><select id="lang" aria-label="Language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select><label class="toggle"><input type="checkbox" id="mute"><span></span>Mute</label><span class="hint">Try “add task…”, “open YouTube”, or “remember that…”</span></div>
+      <footer class="console-footer"><span>Local commands available without a key</span><span>Shortcuts: <kbd>/</kbd> focus · <kbd>Esc</kbd> stop</span></footer>
+    </section>
+  </div>
+</main>
+<div id="top-menu" role="dialog" aria-label="Voice and AI settings" hidden>
+  <div class="menu-bar">
+    <button type="button" data-tab="voice">Voice studio</button>
+    <button type="button" data-tab="ai">AI connection</button>
+    <button type="button" id="menu-close" aria-label="Close menu">✕</button>
+  </div>
+  <section id="menu-voice" class="menu-body">
+        <label>English voice <select id="voice-en"></select></label><label>Hindi voice <select id="voice-hi"></select></label>
+        <div class="range-row"><label>Speed <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="0.95"></label><label>Pitch <input type="range" id="pitch" min="0.8" max="1.6" step="0.1" value="1.1"></label></div>
+        <div class="button-grid"><button id="test" type="button">Test voice</button><button id="clear" type="button">Clear chat</button></div>
+  </section>
+  <section id="menu-ai" class="menu-body">
+        <p class="muted">Optional. Megan works offline for everyday commands and uses your chosen provider only for deeper answers.</p>
+        <label>Provider <select id="provider"></select></label><label>API address <input id="base" placeholder="https://…/v1"></label><label>API key <input id="key" type="password" placeholder="Paste your key" autocomplete="off"></label>
+        <button id="load" type="button">Load models</button><label>Model <input id="model" list="models" placeholder="Pick or type a model"></label><datalist id="models"></datalist><button id="save" class="primary" type="button">Save connection</button>
+        <p class="tiny">Keys are stored in this browser only and are not encrypted. Avoid saving keys on shared devices.</p><div class="saved-row"><select id="saved" aria-label="Saved connections"></select><button id="saved-use" type="button">Use</button><button id="saved-del" type="button">Delete</button></div>
+  </section>
+  <p id="menu-status" aria-live="polite"></p>
+</div>
+<dialog id="features" aria-labelledby="features-title">
+  <div class="features-head"><h2 id="features-title"></h2><button type="button" id="features-close"></button></div>
+  <div id="features-body" tabindex="0"></div>
+</dialog>
+<dialog id="history" aria-labelledby="history-title">
+  <div class="features-head"><h2 id="history-title"></h2><button type="button" id="history-close"></button></div>
+  <div id="history-body" tabindex="0"></div>
+</dialog>
+<script src="face.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="skills.js"></script><script src="tools.js"></script><script src="memory.js"></script><script src="controls.js"></script><script src="menu.js"></script><script src="web.js"></script><script src="image.js"></script><script src="assistant.js"></script><script src="mood.js"></script><script src="features.js"></script><script src="history.js"></script><script src="app.js"></script><script src="hud.js"></script><script src="shell.js"></script>
+</body>
+</html>
